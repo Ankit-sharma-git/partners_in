@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elite Dashboard | Dating Partners</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --bg: #0f1113;
+        --card-bg: #1c1f22;
+        --accent: #c5a059;
+        --border: #333;
+        --input-bg: #0b0d0e;
+        --sidebar-w: 260px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: white;
+        display: flex; /* Sidebar and Content side-by-side */
+        min-height: 100vh;
+      }
+
+      /* --- SIDEBAR --- */
+      .sidebar {
+        width: var(--sidebar-w);
+        background: #000;
+        height: 100vh;
+        padding: 40px 20px;
+        position: fixed;
+        left: 0;
+        top: 0;
+        border-right: 1px solid var(--border);
+        z-index: 100;
+      }
+
+      .sidebar h2 {
+        color: var(--accent);
+        font-size: 1.1rem;
+        letter-spacing: 3px;
+        margin-bottom: 40px;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .nav-btn {
+        width: 100%;
+        padding: 15px;
+        background: transparent;
+        color: #888;
+        border: none;
+        text-align: left;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .nav-btn:hover,
+      .nav-btn.active {
+        color: var(--accent);
+        background: rgba(197, 160, 89, 0.1);
+      }
+
+      /* --- MAIN CONTENT AREA --- */
+      .main-content {
+        flex: 1;
+        margin-left: var(--sidebar-w); /* Space for fixed sidebar */
+        padding: 60px 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centers the forms/lists */
+      }
+
+      .tab-section {
+        display: none;
+        width: 100%;
+        max-width: 900px;
+        animation: fadeIn 0.4s ease;
+      }
+
+      .tab-section.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1 {
+        margin-bottom: 40px;
+        font-weight: 300;
+        letter-spacing: 4px;
+        color: var(--accent);
+        text-transform: uppercase;
+        text-align: center;
+      }
+
+      /* --- FORMS & CARDS --- */
+      .admin-card {
+        background: var(--card-bg);
+        padding: 40px;
+        border-radius: 15px;
+        border: 1px solid var(--border);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #888;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 14px;
+        background: var(--input-bg);
+        border: 1px solid var(--border);
+        color: white;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: 0.3s;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+
+      .btn {
+        width: 100%;
+        padding: 16px;
+        background: var(--accent);
+        border: none;
+        color: black;
+        font-weight: 700;
+        cursor: pointer;
+        border-radius: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: #fff;
+        transform: translateY(-2px);
+      }
+
+      /* --- INQUIRY CARDS --- */
+      #inquiryList {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+        gap: 20px;
+      }
+
+      .inquiry-item {
+        background: var(--card-bg);
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+      }
+
+      /* --- TABLE --- */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 15px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        color: var(--accent);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+      }
+
+      .del-btn {
+        background: #ff4d4d;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        cursor: pointer;
+        border-radius: 6px;
+      }
+
+      /* --- LOGIN LOCK --- */
+      #admin-lock {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="admin-lock">
+      <h2 style="color: #c5a059; letter-spacing: 5px; margin-bottom: 20px">
+        Dating Partner Admin
+      </h2>
+      <input
+        type="password"
+        id="admin-pass"
+        placeholder="Password"
+        style="width: 250px; margin-bottom: 15px"
+      />
+      <button onclick="checkPass()" class="btn" style="width: 250px">
+        Login
+      </button>
+    </div>
+
+    <div class="sidebar">
+      <h2>Management</h2>
+      <button class="nav-btn active" onclick="showTab('add', this)">
+        <i class="fas fa-user-plus"></i> Add Profile
+      </button>
+      <button class="nav-btn" onclick="showTab('inventory', this)">
+        <i class="fas fa-users"></i> All Members
+      </button>
+      <button class="nav-btn" onclick="showTab('inquiries', this)">
+        <i class="fas fa-envelope"></i> Inquiries
+      </button>
+    </div>
+
+    <div class="main-content">
+      <div id="add" class="tab-section active">
+        <h1>Add New Profile</h1>
+        <div class="admin-card">
+          <form id="productForm" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input
+                type="text"
+                name="title"
+                placeholder="e.g. Scarlett Witch"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Profile Bio</label>
+              <textarea
+                name="description"
+                placeholder="A short premium description..."
+                required
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input
+                type="text"
+                name="phone"
+                placeholder="Enter phone number"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Number</label>
+              <input
+                type="text"
+                name="whatsapp"
+                placeholder="919876543210"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Upload Media (Portrait Images/Videos)</label>
+              <input
+                type="file"
+                name="images"
+                multiple
+                accept="image/*"
+                required
+              />
+              <input type="file" name="video" accept="video/*" />
+            </div>
+            <button type="submit" class="btn">PUBLISH TO FRONTEND</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="inventory" class="tab-section">
+        <h1>Active Members</h1>
+        <div class="admin-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryList"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="inquiries" class="tab-section">
+        <h1>Customer Inquiries</h1>
+        <div id="inquiryList"></div>
+      </div>
+    </div>
+
+    <script>
+      // 1. Navigation Logic
+      function showTab(tabId, btn) {
+        document
+          .querySelectorAll(".tab-section")
+          .forEach((s) => s.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById(tabId).classList.add("active");
+        btn.classList.add("active");
+        if (tabId === "inventory") loadInventory();
+        if (tabId === "inquiries") loadInquiries();
+      }
+
+      // 2. ADD PROFILE LOGIC (Fixes the Image Upload Issue)
+      document.getElementById("productForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = e.target.querySelector("button");
+        btn.innerText = "UPLOADING PROFILE...";
+        btn.disabled = true;
+
+        const formData = new FormData(e.target);
+
+        // REMOVED THE EXTRA GHOST FETCH LINE FROM HERE
+
+        try {
+          const res = await fetch("http://127.0.0.1:8000/add-product", {
+            method: "POST",
+            body: formData,
+            headers: {
+              "X-Admin-Token": sessionStorage.getItem("admin_token"),
+              // NOTE: DO NOT add "Content-Type" here.
+              // Browser sets it automatically for FormData.
+            },
+          });
+
+          if (res.ok) {
+            alert("✨ Profile successfully published!");
+            e.target.reset();
+            if (typeof loadInventory === "function") loadInventory(); // Refresh list
+          } else if (res.status === 422) {
+            const errorData = await res.json();
+            console.log("SERVER ERROR 422:", errorData);
+            alert(
+              "Upload Failed: The server says your data format is wrong. Check the Console (F12) for details.",
+            );
+          } else {
+            const errorData = await res.json();
+            alert("Error: " + (errorData.detail || "Upload failed"));
+          }
+        } catch (err) {
+          console.error("CONNECTION ERROR:", err);
+          alert("Connection failed. Check if the server is running.");
+        } finally {
+          btn.innerText = "PUBLISH PROFILE";
+          btn.disabled = false;
+        }
+      };
+
+      // 3. Load Existing Members
+      async function loadInventory() {
+        const res = await fetch("http://127.0.0.1:8000/get-products");
+        const products = await res.json();
+        const list = document.getElementById("inventoryList");
+        list.innerHTML = products
+          .map(
+            (p) => `
+          <tr>
+            <td>${p.title}</td>
+            <td>${p.price || "N/A"}</td>
+            <td><button class="del-btn" onclick="deleteProduct('${p.id}')">Delete</button></td>
+          </tr>
+        `,
+          )
+          .join("");
+      }
+
+      // 4. Delete Profile Logic
+      async function deleteProduct(id) {
+        if (!confirm("Are you sure you want to remove this profile?")) return;
+
+        const res = await fetch(`http://127.0.0.1:8000/delete-product/${id}`, {
+          method: "DELETE",
+          headers: { "X-Admin-Token": sessionStorage.getItem("admin_token") },
+        });
+
+        if (res.ok) {
+          loadInventory();
+        } else {
+          alert("Failed to delete.");
+        }
+      }
+
+      // 5. Load Inquiries
+      async function loadInquiries() {
+        const res = await fetch("http://127.0.0.1:8000/get-inquiries");
+        const inquiries = await res.json();
+        const list = document.getElementById("inquiryList");
+
+        if (inquiries.length === 0) {
+          list.innerHTML =
+            "<p style='text-align:center; color:#666;'>No inquiries found.</p>";
+          return;
+        }
+
+        list.innerHTML = inquiries
+          .map(
+            (i) => `
+          <div class="inquiry-item">
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; border-bottom:1px solid #333; padding-bottom:10px;">
+                <div>
+                    <strong style="color:var(--accent); font-size:1.1rem;">${i.name}</strong><br>
+                    <span style="color:#888; font-size:0.8rem;">${i.email}</span>
+                </div>
+                <div style="text-align:right;">
+                    <span style="display:block; font-size:0.9rem;">📞 ${i.phone || "N/A"}</span>
+                    <span style="display:block; font-size:0.8rem; color:#888;">📍 ${i.address || "N/A"}</span>
+                </div>
+            </div>
+            <p style="color:#ccc; font-style:italic;">"${i.message}"</p>
+          </div>
+        `,
+          )
+          .reverse()
+          .join("");
+      }
+
+      // 6. Authentication
+      async function checkPass() {
+        const pass = document.getElementById("admin-pass").value;
+        const formData = new FormData();
+        formData.append("password", pass);
+        const res = await fetch("/admin-login", {
+          method: "POST",
+          body: formData,
+        });
+        if (res.ok) {
+          const data = await res.json();
+          sessionStorage.setItem("admin_token", data.token);
+          document.getElementById("admin-lock").style.display = "none";
+        } else {
+          alert("Access Denied.");
+        }
+      }
+
+      // Initial Security Check
+      if (!sessionStorage.getItem("admin_token")) {
+        document.getElementById("admin-lock").style.display = "flex";
+      } else {
+        document.getElementById("admin-lock").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
